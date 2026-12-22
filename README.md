@@ -47,9 +47,13 @@ That is a useful fit for this planner because the calculations run in the browse
 
 If you want a private hosted copy without running a server or using an AI assistant, everything below is copy-paste.
 
+**Phone or laptop?** Setup needs a laptop or desktop computer with a terminal. A phone alone will not do it, because installing `gcx` and running the Pages commands need a real shell. Once the page is published, you can open and use it from a phone browser. Apple laptops are fine: use Terminal and the macOS steps below.
+
+If you point a desktop coding agent such as Claude Desktop, Cursor, or Claude Code at this repo, it still works through your computer: it downloads or clones these files, installs `gcx` if needed, opens your browser for Grafana sign-in approval, and creates a local `my-page` folder with the project. Review the commands it proposes before approving them, and never paste a password or token into chat. A phone chat app can explain the steps, but it cannot install `gcx` or build the local project for you.
+
 **What you need:**
+- A laptop or desktop computer (Windows, macOS, or Linux) with a terminal: PowerShell on Windows, Terminal on macOS or Linux.
 - A Grafana Cloud account. The [free tier](https://grafana.com/pricing/) is enough at the time of writing. Self-managed Grafana doesn't have Pages.
-- A terminal: PowerShell on Windows, Terminal on macOS or Linux.
 
 Grafana Pages is in public preview and the `gcx pages` commands are marked experimental, so a step may change.
 
@@ -132,11 +136,13 @@ To update later, download the new version (or make your own edits in `src/`), co
 | What you see | What to do |
 |---|---|
 | `gcx` is not recognized | Open a new terminal. If that doesn't help, run the installer again and read its last lines. |
+| Can I set this up on my phone? | No. Setup needs a computer terminal. Once published, the page works in a phone browser. |
 | `unknown command "pages"` | Your `gcx` is old. Run the installer again. |
 | A permission or 401 error | Repeat step 2. Publishing needs your own login, not a service account token. |
 | `push` fails with Bad Gateway | Run it again. |
 | The folder must be new or empty | Delete `my-page` or use another name. |
 | Engine check: failed | The files didn't copy completely. Repeat steps 5 and 6. |
+| `python: command not found` while rebuilding data on macOS | Use `python3` instead of `python`. You only need this for `tools/build_market_data.py`, not for normal use. |
 
 ## Data and credits
 
