@@ -131,6 +131,20 @@ The page opens with an example, not your numbers. Change anything on the left an
 
 To update later, download the new version (or make your own edits in `src/`), copy your `my-page` folder into it, and repeat steps 5 to 7 without `--unlisted`. Your saved settings stay.
 
+### Editing and adding features in Grafana Pages
+
+Once the page is on your stack, you can add features in two ways:
+
+- **In the browser with Grafana Assistant:** Open the page in Grafana Cloud and choose **Edit** to start a private draft with Grafana Assistant. Describe what you want to add (for example, a tax estimate, a new chart, or a custom rule) and Assistant edits the page's source and rebuilds the preview. Publish the draft when you're happy with it. (Note: Assistant conversations use Grafana Assistant tokens on your stack.)
+- **Locally with your own editor or AI coding tool:** Edit the files inside `my-page/src/` (if you made edits in the browser first, pull them down with `gcx pages drafts pull <page-slug> --context planner --dir my-page`). Run `node tests/engine.test.mjs` if you changed `engine-v2.js` or `defaults.ts`, then push to preview and publish when ready:
+
+```sh
+gcx pages drafts push --context planner --dir my-page
+gcx pages drafts publish --context planner --dir my-page
+```
+
+Your saved scenarios stay intact across updates unless you change the field names in `defaults.ts`.
+
 ### Troubleshooting the Pages example
 
 | What you see | What to do |
