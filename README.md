@@ -8,6 +8,8 @@ Out of the box, it replays a plan through every historical US market start year 
 
 If you want to run your customized version privately without setting up hosting, the repo also includes a ready-to-use example for [Grafana Cloud Pages](https://grafana.com/pricing/) (free tier, no coding or AI assistant required).
 
+![FI planner overview](docs/screenshots/overview.png)
+
 **This is not financial advice.** Taxes are not modeled out of the box, all history is US only, and the past doesn't predict the future. Check big decisions with a professional.
 
 ## Make it yours
@@ -32,6 +34,8 @@ node tests/engine.test.mjs
 - **Markets like today (`src/eras/model.ts`):** compares current valuation, 10-year yield, inflation, and 5-year momentum against every January since 1881 and weights outcomes toward similar eras.
 - **UI components (`src/*.tsx`):** interactive React frontend with charts, year-by-year detail, scenario save slots, and JSON/Markdown export.
 - **Independent test suite (`tests/engine.test.mjs`):** compares the engine against a separate, minimal simulator and checks edge cases.
+
+![Before you retire projection](docs/screenshots/before-you-retire.png)
 
 ## Example deployment: Grafana Cloud Pages (free tier)
 
