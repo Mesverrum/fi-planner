@@ -1,21 +1,44 @@
-# FI planner for Grafana Cloud
+# FI planner
 
-A retirement calculator that runs as a private page in your own Grafana Cloud stack. It replays your plan through every start year since 1871 and shows how often the money lasted.
+A self-contained retirement and financial independence simulation framework. It replays a plan through every historical US market start year since 1871 and shows how often the money lasted.
 
-You can set savings, spending strategy, stock/bond mix, income such as Social Security, one-off costs, a cash buffer for bad years, and rules like "work part time if the portfolio drops". It also shows how your plan did in past years that looked most like today's market.
+The core is plain JavaScript with no backend and no external runtime dependencies: an engine, a scenario schema, a market-similarity model, a React UI, and a verification test suite. You can run it headless in Node, drop it into your own React app, or point your own AI coding tool at it to customize strategies, rules, and layouts.
+
+If you just want to run it privately without setting up hosting, the repo also includes a ready-to-use example for [Grafana Cloud Pages](https://grafana.com/pricing/) (free tier, no coding or AI assistant required).
 
 **This is not financial advice.** Taxes are not modeled, all history is US only, and the past doesn't predict the future. Check big decisions with a professional.
 
-You don't need an AI assistant, a data source, or any coding. If you do use a coding agent, point it at [AGENTS.md](AGENTS.md).
+## What's in the framework
 
-## What you need
+- **Simulation engine (`src/engine/engine-v2.js`):** plain JS, zero dependencies. Supports constant, sensible, percent-of-portfolio, 1/N, and annuity (VPW) withdrawals; stock/bond/cash glide paths and rebalancing; scheduled incomes and one-off costs; a down-market cash/bond runway; and conditional spending/work/gifting rules.
+- **Scenario schema & pre-retirement math (`src/defaults.ts`):** typed defaults, import repair (`normalize`), and pre-retirement savings/gap projection (`preworkEffect`, `applyPrework`).
+- **Markets like today (`src/eras/model.ts`):** compares current valuation, 10-year yield, inflation, and 5-year momentum against every January since 1881 and weights outcomes toward similar eras.
+- **UI components (`src/*.tsx`):** interactive React frontend with charts, year-by-year detail, scenario save slots, and JSON/Markdown export.
+- **Independent test suite (`tests/engine.test.mjs`):** runs in Node 22.18+ with no install; compares the engine against a separate, minimal simulator.
 
+## Using it with your own AI tools
+
+Point your coding assistant (Cursor, Claude Code, Copilot, etc.) at [AGENTS.md](AGENTS.md). Because the engine, data, and tests are small and self-contained, an agent can:
+
+- Add custom withdrawal strategies, tax approximations, or rule actions and verify them with `node tests/engine.test.mjs`.
+- Wrap the React UI in Vite, Next.js, or any local/static host by swapping out `src/storage.ts` (currently wired to `userStorage` for the Pages example; `localStorage` or a JSON file works anywhere else).
+- Run batch sweeps or sensitivity analyses directly against `src/engine/engine-v2.js` in Node.
+
+To verify the math right now (Node 22.18 or newer, no `npm install`):
+
+```sh
+node tests/engine.test.mjs
+```
+
+## Example deployment: Grafana Cloud Pages (free tier)
+
+If you want a private hosted copy without running a server or using an AI assistant, Grafana Cloud Pages is a convenient free example. Everything below is copy-paste.
+
+**What you need:**
 - A Grafana Cloud account. The [free tier](https://grafana.com/pricing/) is enough at the time of writing. Self-managed Grafana doesn't have Pages.
 - A terminal: PowerShell on Windows, Terminal on macOS or Linux.
 
 Grafana Pages is in public preview and the `gcx pages` commands are marked experimental, so a step may change.
-
-## Install
 
 **1. Install `gcx`, Grafana's command line tool.**
 
@@ -85,15 +108,13 @@ gcx pages drafts publish --context planner --dir my-page --unlisted
 
 Keep the `my-page` folder. You need it for updates.
 
-## Using it
+### Using and updating the Pages example
 
-The page opens with an example, not your numbers. Change anything on the left and the results update. Your settings save to your own Grafana user, so other people who open the page start from the example. **Scenarios** has named save slots, and export and import for backups.
+The page opens with an example, not your numbers. Change anything on the left and the results update. Settings save under your own login, so other people who open the page start from the example. **Scenarios** has named save slots, and export and import for backups.
 
-## Update
+To update later, download the new version, copy your `my-page` folder into it, and repeat steps 5 to 7 without `--unlisted`. Your saved settings stay.
 
-Download the new version, copy your `my-page` folder into it, then repeat steps 5 to 7 without `--unlisted`. Your saved settings stay.
-
-## If something goes wrong
+### Troubleshooting the Pages example
 
 | What you see | What to do |
 |---|---|
@@ -104,12 +125,6 @@ Download the new version, copy your `my-page` folder into it, then repeat steps 
 | The folder must be new or empty | Delete `my-page` or use another name. |
 | Engine check: failed | The files didn't copy completely. Repeat steps 5 and 6. |
 
-## How it works
-
-`src/engine/engine-v2.js` runs one simulation for each start year with enough history after it. Withdrawals happen at the start of each year and returns follow. Amounts are in today's dollars unless you switch to nominal.
-
-To check the math yourself, install [Node](https://nodejs.org) 22.18 or newer and run `node tests/engine.test.mjs`. It compares the engine with a separate, simpler simulator.
-
 ## Data and credits
 
 The market history is calculated from the dataset Robert J. Shiller publishes at [shillerdata.com](https://shillerdata.com), which he first used in *Irrational Exuberance*. It draws on S&P, Cowles Commission, US Treasury/Federal Reserve and Bureau of Labor Statistics figures. Shiller has no connection to this project and hasn't reviewed it.
@@ -119,10 +134,10 @@ The market history is calculated from the dataset Robert J. Shiller publishes at
 - **Inflation:** US consumer price index.
 - Years run December to December and use monthly averages, so they differ slightly from calendar-year returns quoted elsewhere. 1871 starts in January.
 
-`tools/build_market_data.py` rebuilds the files from his spreadsheet.
+`tools/build_market_data.py` rebuilds the CSV files from his spreadsheet.
 
 ## License
 
 The code is under the [MIT license](LICENSE). That license doesn't cover the underlying market data, which belongs to its sources.
 
-This is a personal project, not a Grafana Labs product, and Grafana Labs doesn't support it. Grafana is a trademark of Grafana Labs.
+FI planner is an independent personal project. Grafana and Grafana Cloud are trademarks of Grafana Labs and are mentioned here only as an example deployment target. This project is not affiliated with, endorsed or sponsored by Grafana Labs.

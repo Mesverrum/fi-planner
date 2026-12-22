@@ -242,7 +242,7 @@ export function App() {
   const [io, setIo] = useState('');
   const [slotName, setSlotName] = useState('');
   const [msg, setMsg] = useState('');
-  const writeSlots = (x: Record<string, Scenario>) => { setSlots(x); if (readFailed) { setMsg(READ_FAIL_MSG); return; } saveKey(SLOTS_KEY, JSON.stringify(x)).then(ok => { if (!ok) setMsg('Slot not saved to Grafana yet; try again in a moment.'); }); };
+  const writeSlots = (x: Record<string, Scenario>) => { setSlots(x); if (readFailed) { setMsg(READ_FAIL_MSG); return; } saveKey(SLOTS_KEY, JSON.stringify(x)).then(ok => { if (!ok) setMsg('Slot not saved yet; try again in a moment.'); }); };
   const apply = (x: any) => { const y = normalize(x); setEdited(true); setSc(y); return y; };
   // Import JSON writes fi-planner-current at once (not through the debounced autosave).
   const importScenario = (x: any, ok: string) => {
@@ -457,7 +457,7 @@ export function App() {
               <li><b>Before you retire:</b> turn it on if you're still working, and compare stop dates.</li>
               <li><b>Read the result:</b> each window replays your plan through real history from one start year. "Failure" counts the windows where the money ran out. Pick a start year at the top right to see one of them in detail.</li>
             </ol>
-            <div className="dm-caption">Edits save to your own Grafana login. To back them up or move them, use Scenarios, then Export scenario. Hover any underlined term for its meaning.</div>
+            <div className="dm-caption">Edits save under your own login. To back them up or move them, use Scenarios, then Export scenario. Hover any underlined term for its meaning.</div>
           </details>
           <details className="dm-section fi-rules-sec" open={pw.on || undefined}>
             <summary id="prework-sum" className="dm-section-head"><h2>Before you retire</h2><span>{pw.on ? `working through ${pw.stop}` : 'off: withdrawals start from today\'s savings'}</span></summary>
