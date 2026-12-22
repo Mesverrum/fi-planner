@@ -1,0 +1,29 @@
+.er{display:flex;flex-direction:column;gap:10px;padding-top:6px}
+.er-warn{border:1px solid var(--bad);color:var(--bad);border-radius:3px;padding:5px 8px;font-size:12px}
+.er-in td,.er-in th{font-size:12px;vertical-align:middle}
+.er-in tr.fb td:first-child{color:var(--bad)}
+.er-in tr.over td:nth-child(2){color:var(--acc);font-weight:600}
+.er-sub,.er-fb{color:var(--muted);font-size:11px}
+.er-fb{color:var(--bad)}
+.er-ref{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-top:4px}
+.er-knobs{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.er-strip-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.er-strip{position:relative;display:flex;height:40px;border:1px solid var(--line);border-radius:3px}
+.er-cell{flex:1;min-width:0;height:100%}
+.er-cell.pk{cursor:pointer}
+.er-cell.none{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.45) 0 2px,transparent 2px 5px)!important;opacity:.8}
+.er-cell:hover{outline:2px solid var(--ink);outline-offset:-1px}
+.er-tip{position:absolute;top:44px;transform:translateX(-40%);z-index:5;background:var(--surf);border:1px solid var(--line);border-radius:3px;padding:6px 8px;font-size:11.5px;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.er-axis{position:relative;height:14px;font-size:10.5px;color:var(--muted)}
+.er-axis span{position:absolute;transform:translateX(-50%)}
+.er-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}
+.er-tables h3{font-size:13px;margin:4px 0}
+.er-an td,.er-an th,.er-res td,.er-res th{font-size:12px}
+.er-an tr.pk{cursor:pointer}
+.er-an tr.pk:hover td{background:var(--surf)}
+.er-an tr.nopk td{color:var(--muted)}
+.er-an th{position:relative}
+.er-th{position:relative;cursor:help;border-bottom:1px dotted var(--muted);outline:none}
+.er-th-tip{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:20;width:240px;white-space:normal;text-align:left;font-weight:400;font-size:11.5px;line-height:1.35;text-transform:none;letter-spacing:normal;color:var(--ink,inherit);background:var(--surf);border:1px solid var(--line);border-radius:3px;padding:6px 8px;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
+.er-th.r .er-th-tip{left:auto;right:0}
+.er-th:hover .er-th-tip,.er-th:focus .er-th-tip{display:block}

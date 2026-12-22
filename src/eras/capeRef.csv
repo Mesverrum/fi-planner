@@ -1,0 +1,2 @@
+ref_month,cape,sp500_price,excess_cape_yield,gs10_pct,dividend_yield,dividend_month,source,built,note
+2026-12,38.331,7405.98,0.00959,5.07,0.01069,2026-09,Shiller ie_data.xls,2026-12-22,The newest month is provisional in Shiller's file.

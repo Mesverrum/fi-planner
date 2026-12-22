@@ -1,0 +1,7 @@
+my-page/
+node_modules/
+__pycache__/
+*.xls
+fi-scenario*.json
+fi-planner-report*.md
+.DS_Store
