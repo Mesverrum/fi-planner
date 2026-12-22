@@ -1,34 +1,37 @@
 # FI planner
 
-A self-contained retirement and financial independence simulation framework. It replays a plan through every historical US market start year since 1871 and shows how often the money lasted.
+A starting point for building your own retirement and financial independence calculator.
 
-The core is plain JavaScript with no backend and no external runtime dependencies: an engine, a scenario schema, a market-similarity model, a React UI, and a verification test suite. You can run it headless in Node, drop it into your own React app, or point your own AI coding tool at it to customize strategies, rules, and layouts.
+Off-the-shelf calculators rarely fit real life. Everyone has quirks that don't fit a generic form: a pension with a weird COLA, a side business, a rental property, healthcare subsidy cliffs, a specific tax situation, or a personal rule for when to cut spending. This repo gives you a working, tested baseline that you can easily reshape around your own numbers and rules, either by hand or with your own AI coding tool.
 
-If you just want to run it privately without setting up hosting, the repo also includes a ready-to-use example for [Grafana Cloud Pages](https://grafana.com/pricing/) (free tier, no coding or AI assistant required).
+Out of the box, it replays a plan through every historical US market start year since 1871 and shows how often the money lasted. The core is plain JavaScript with no backend and no external runtime dependencies, paired with a React UI and an independent verification test suite so you can change the math and immediately check that nothing broke.
 
-**This is not financial advice.** Taxes are not modeled, all history is US only, and the past doesn't predict the future. Check big decisions with a professional.
+If you want to run your customized version privately without setting up hosting, the repo also includes a ready-to-use example for [Grafana Cloud Pages](https://grafana.com/pricing/) (free tier, no coding or AI assistant required).
 
-## What's in the framework
+**This is not financial advice.** Taxes are not modeled out of the box, all history is US only, and the past doesn't predict the future. Check big decisions with a professional.
 
-- **Simulation engine (`src/engine/engine-v2.js`):** plain JS, zero dependencies. Supports constant, sensible, percent-of-portfolio, 1/N, and annuity (VPW) withdrawals; stock/bond/cash glide paths and rebalancing; scheduled incomes and one-off costs; a down-market cash/bond runway; and conditional spending/work/gifting rules.
-- **Scenario schema & pre-retirement math (`src/defaults.ts`):** typed defaults, import repair (`normalize`), and pre-retirement savings/gap projection (`preworkEffect`, `applyPrework`).
-- **Markets like today (`src/eras/model.ts`):** compares current valuation, 10-year yield, inflation, and 5-year momentum against every January since 1881 and weights outcomes toward similar eras.
-- **UI components (`src/*.tsx`):** interactive React frontend with charts, year-by-year detail, scenario save slots, and JSON/Markdown export.
-- **Independent test suite (`tests/engine.test.mjs`):** runs in Node 22.18+ with no install; compares the engine against a separate, minimal simulator.
+## Make it yours
 
-## Using it with your own AI tools
+This is meant to be forked, cloned, and tailored. Point your coding assistant (Cursor, Claude Code, Copilot, etc.) at [AGENTS.md](AGENTS.md) and ask for the changes you actually need, for example:
 
-Point your coding assistant (Cursor, Claude Code, Copilot, etc.) at [AGENTS.md](AGENTS.md). Because the engine, data, and tests are small and self-contained, an agent can:
+- **Model your real life:** add tax brackets or Roth conversion ladders, healthcare/ACA cost tiers, rental income and maintenance, equity vesting, or country-specific pensions.
+- **Change the rules:** write your own withdrawal strategy, guardrail logic, rebalancing triggers, or cash-buffer behavior in `src/engine/engine-v2.js`.
+- **Swap the data:** replace or extend `src/engine/tape.csv` with non-US markets, bond ladders, or custom stress scenarios.
+- **Run it anywhere:** keep the React UI in the free Grafana Cloud Pages example below, wrap it in Vite or Next.js by swapping `src/storage.ts` to `localStorage`, or run batch sweeps headless in Node.
 
-- Add custom withdrawal strategies, tax approximations, or rule actions and verify them with `node tests/engine.test.mjs`.
-- Wrap the React UI in Vite, Next.js, or any local/static host by swapping out `src/storage.ts` (currently wired to `userStorage` for the Pages example; `localStorage` or a JSON file works anywhere else).
-- Run batch sweeps or sensitivity analyses directly against `src/engine/engine-v2.js` in Node.
-
-To verify the math right now (Node 22.18 or newer, no `npm install`):
+Every change has a safety net. Run the verification suite (Node 22.18 or newer, no `npm install`) to check the engine against an independent simulator:
 
 ```sh
 node tests/engine.test.mjs
 ```
+
+## What's in the starting point
+
+- **Simulation engine (`src/engine/engine-v2.js`):** plain JS, zero dependencies. Includes constant, sensible, percent-of-portfolio, 1/N, and annuity (VPW) withdrawals; stock/bond/cash glide paths and rebalancing; scheduled incomes and one-off costs; a down-market cash/bond runway; and conditional spending/work/gifting rules.
+- **Scenario schema & pre-retirement math (`src/defaults.ts`):** typed defaults, import repair (`normalize`), and pre-retirement savings/gap projection (`preworkEffect`, `applyPrework`).
+- **Markets like today (`src/eras/model.ts`):** compares current valuation, 10-year yield, inflation, and 5-year momentum against every January since 1881 and weights outcomes toward similar eras.
+- **UI components (`src/*.tsx`):** interactive React frontend with charts, year-by-year detail, scenario save slots, and JSON/Markdown export.
+- **Independent test suite (`tests/engine.test.mjs`):** compares the engine against a separate, minimal simulator and checks edge cases.
 
 ## Example deployment: Grafana Cloud Pages (free tier)
 
@@ -112,7 +115,7 @@ Keep the `my-page` folder. You need it for updates.
 
 The page opens with an example, not your numbers. Change anything on the left and the results update. Settings save under your own login, so other people who open the page start from the example. **Scenarios** has named save slots, and export and import for backups.
 
-To update later, download the new version, copy your `my-page` folder into it, and repeat steps 5 to 7 without `--unlisted`. Your saved settings stay.
+To update later, download the new version (or make your own edits in `src/`), copy your `my-page` folder into it, and repeat steps 5 to 7 without `--unlisted`. Your saved settings stay.
 
 ### Troubleshooting the Pages example
 
