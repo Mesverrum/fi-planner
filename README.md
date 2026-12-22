@@ -39,7 +39,13 @@ node tests/engine.test.mjs
 
 ## Example deployment: Grafana Cloud Pages (free tier)
 
-If you want a private hosted copy without running a server or using an AI assistant, Grafana Cloud Pages is a convenient free example. Everything below is copy-paste.
+### What is a Grafana Page?
+
+A Grafana Page is a small interactive web app that lives inside your Grafana Cloud stack. You write it locally as a React and TypeScript project, build it with `gcx`, and Grafana hosts the built page for people who can access your stack. It appears alongside dashboards and reports instead of on a separate website, so this example needs no separate server, domain, database, or login. The [Grafana Pages documentation](https://grafana.com/docs/grafana-cloud/ai-tools/gcx/resources/build-grafana-pages/) covers creating, building, previewing, and publishing a page.
+
+That is a useful fit for this planner because the calculations run in the browser, the historical CSV data ships with the page, and the only saved state is each user's own scenario. Publishing with `--unlisted` keeps the page private to you unless you choose to share it, and updating means editing the local files and pushing again. If you want a public website, a custom domain, a shared backend, or your own auth, you can move the same engine and React UI to Vite, Next.js, or a static host and swap the storage adapter in `src/storage.ts`.
+
+If you want a private hosted copy without running a server or using an AI assistant, everything below is copy-paste.
 
 **What you need:**
 - A Grafana Cloud account. The [free tier](https://grafana.com/pricing/) is enough at the time of writing. Self-managed Grafana doesn't have Pages.
