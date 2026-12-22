@@ -169,6 +169,10 @@ The market history is calculated from the dataset Robert J. Shiller publishes at
 
 `tools/build_market_data.py` rebuilds the CSV files from his spreadsheet.
 
+## Feedback and contributions
+
+Questions, bug reports, and ideas are welcome as GitHub Issues. Pull requests are welcome too, especially changes that make the planner easier to tailor to other circumstances. If your change touches `src/engine/engine-v2.js` or `src/defaults.ts`, please run `node tests/engine.test.mjs` before opening it, and keep unrelated changes in separate PRs.
+
 ## License
 
 The code is under the [MIT license](LICENSE). That license doesn't cover the underlying market data, which belongs to its sources.
